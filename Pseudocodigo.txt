@@ -1,0 +1,74 @@
+Algoritmo SistemaBusqueda
+    Dimension datos[10]
+    datos[1] <- 10
+    datos[2] <- 20
+    datos[3] <- 30
+    datos[4] <- 40
+    datos[5] <- 50
+    datos[6] <- 60
+    datos[7] <- 70
+    datos[8] <- 80
+    datos[9] <- 90
+    datos[10] <- 100
+    
+    continuar <- Verdadero
+    
+    Mientras continuar Hacer
+        Limpiar Pantalla
+        Escribir "== BIENVENIDO AL SISTEMA DE BUSQUEDA =="
+        Escribir "1. Busqueda Lineal"
+        Escribir "2. Busqueda Binaria"
+        Escribir "3. Salir"
+        Escribir "Seleccione una opcion: "
+        Leer opcion
+        
+        Si opcion == "3" Entonces
+            continuar <- Falso
+            Escribir "Saliendo del programa..."
+        Sino
+            Si opcion == "1" O opcion == "2" Entonces
+                Escribir "Ingrese el numero a buscar: "
+                Leer objetivo
+                posicion <- -1
+                
+                Si opcion == "1" Entonces
+                    Escribir "[Ejecutando Busqueda Lineal]"
+                    Para i <- 1 Hasta 10 Con Paso 1 Hacer
+                        Si datos[i] == objetivo Entonces
+                            posicion <- i
+                        FinSi
+                    FinPara
+                Sino
+                    Escribir "[Ejecutando Busqueda Binaria]"
+                    inicio <- 1
+                    fin <- 10
+                    Mientras inicio <= fin Y posicion == -1 Hacer
+                        medio <- TRUNC((inicio + fin) / 2)
+                        Si datos[medio] == objetivo Entonces
+                            posicion <- medio
+                        Sino
+                            Si datos[medio] < objetivo Entonces
+                                inicio <- medio + 1
+                            Sino
+                                fin <- medio - 1
+                            FinSi
+                        FinSi
+                    FinMientras
+                FinSi
+                
+                Si posicion != -1 Entonces
+                    Escribir "¡Encontrado! En el indice (posicion): ", posicion
+                Sino
+                    Escribir "El numero no existe en la lista."
+                FinSi
+                
+                Escribir "Presione una tecla para continuar..."
+                Esperar Tecla
+            Sino
+                Escribir "Opcion no valida. Intente de nuevo."
+                Esperar Tecla
+            FinSi
+        FinSi
+    FinMientras
+    
+FinAlgoritmo

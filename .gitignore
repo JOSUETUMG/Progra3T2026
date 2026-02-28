@@ -1,0 +1,15 @@
+# Archivos de salida de compilación (Binarios)
+[Bb]in/
+[Oo]bj/
+
+# Archivos temporales de Visual Studio Code
+.vscode/
+
+# Archivos de usuario y configuración local
+*.user
+*.userosscache
+*.sln.docstates
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
